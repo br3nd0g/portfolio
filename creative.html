@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Brendan Corcoran</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="./creative.css">
+        <link rel="icon" href="imagesNew/icon.ico">
+    </head>
+    <body>
+
+        <div id="cursor"></div>
+
+        <header id="creativeHeader">
+            <a id="returnLink" href="./new.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12H4"/>
+                    <path d="M10 5l-7 7 7 7"/>
+                </svg>
+                <span>return to main page</span>
+            </a>
+            <h1>brendan’s creative page</h1>
+        </header>
+
+        <main>
+            <!--
+                Every collapsible section follows this pattern:
+                <section class="collapsible"> -> <h2><button class="sectionToggle">…</button></h2> -> .sectionBody > .sectionInner (content)
+                Add class "kikiBox" as well if you want the jagged outline.
+            -->
+            <!-- not collapsible: just a plain header, no toggle -->
+            <section id="description" class="kikiBox">
+                <h2>Hello</h2>
+                <p>This is my web page for displaying anything I make and want to put out there in the vast expanse of the internet. Nothing will be amazing I assure you, but maybe you see something you like. If anything, it's just for me to compile things I've made which I somewhat like in all honesty.</p>
+                <br>
+                <br>
+                <p>Oh and side note if you want to use anything here for whatever reason, please ask me first :D</p>
+                <br>
+                <p class="smallNote">(You can find my email at the bottom of the page)</p>
+            </section>
+
+            <section id="music" class="collapsible">
+                <h2>
+                    <button class="sectionToggle" type="button" aria-expanded="true" aria-controls="musicBody">
+                        <span class="sectionArrow" aria-hidden="true"></span>
+                        <span>Things you can listen to</span>
+                    </button>
+                </h2>
+                <div class="sectionBody" id="musicBody">
+                    <div class="sectionInner">
+                        <p>This is a little collection of some of the music I make on Ableton Live. I don't really have any finished songs, nor am I super proud of anything, but hopefully you find something you like. I don't really have any proper names for anything so a lot of these are just the file names. Some of these will have been updated since I put them on here and I will most likely forget to update them.</p>
+                        <div id="musicList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="lookAt" class="collapsible">
+                <h2>
+                    <button class="sectionToggle" type="button" aria-expanded="true" aria-controls="lookAtBody">
+                        <span class="sectionArrow" aria-hidden="true"></span>
+                        <span>Things you can look at</span>
+                    </button>
+                </h2>
+                <div class="sectionBody" id="lookAtBody">
+                    <div class="sectionInner">
+                        <p>Various photos I've taken, drawings I've made or something made on my computah. Hover for name and date, even click on one to open the image in a new tab if you'd like. Enjoy.</p>
+                        <div id="imageGrid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ponder" class="collapsible">
+                <h2>
+                    <button class="sectionToggle" type="button" aria-expanded="true" aria-controls="ponderBody">
+                        <span class="sectionArrow" aria-hidden="true"></span>
+                        <span>Other things to ponder</span>
+                    </button>
+                </h2>
+                <div class="sectionBody" id="ponderBody">
+                    <div class="sectionInner">
+                        <p>This last section is simply other miscellaneous items I've made or been a part of making.</p>
+                        <div id="ponderList"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer id="creativeFooter">
+            <!-- creative.js repeats this link across the whole width and scrolls it like an old-school marquee -->
+            <div id="footerMarquee">
+                <a class="footerEmail" href="mailto:brendan.j.corcoran@gmail.com">brendan.j.corcoran@gmail.com</a>
+            </div>
+        </footer>
+
+        <script src="./creative.js" async defer></script>
+        <script src="./cursor.js" async defer></script>
+    </body>
+</html>

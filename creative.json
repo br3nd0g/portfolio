@@ -1,0 +1,179 @@
+{
+    "music": [
+        {
+            "name": "Oh four twentysix",
+            "filename": "04-26.wav",
+            "date": "april 2026"
+        },
+        {
+            "name": "always procrastinating",
+            "filename": "alwayspro.wav",
+            "date": "december 2025"
+        },
+        {
+            "name": "crystal palace pyotr",
+            "filename": "crystalpalacePJOTR.wav",
+            "date": "september 2024"
+        },
+        {
+            "name": "cuntea",
+            "filename": "cuntea.wav",
+            "date": "october 2026"
+        },
+        {
+            "name": "dimithree",
+            "filename": "dimithree.wav",
+            "date": "may 2024"
+        },
+        {
+            "name": "dusseldorf fundstelle",
+            "filename": "dusseldorffundstelle.wav",
+            "date": "september 2026"
+        },
+        {
+            "name": "eep",
+            "filename": "eep.wav",
+            "date": "october 2026"
+        },
+        {
+            "name": "hey twin",
+            "filename": "heytwin.wav",
+            "date": "october 2026"
+        },
+        {
+            "name": "unnamed (intd)",
+            "filename": "ineedtodie.wav",
+            "date": "august 2026"
+        },
+        {
+            "name": "unnamed (km)",
+            "filename": "kill me.wav",
+            "date": "june 2026"
+        },
+        {
+            "name": "might cook",
+            "filename": "mightcook.wav",
+            "date": "april 2024"
+        },
+        {
+            "name": "never escape",
+            "filename": "neverescape.wav",
+            "date": "september 2026"
+        },
+        {
+            "name": "niko b, they call me",
+            "filename": "nikobthetcallme.wav",
+            "date": "april 2026"
+        },
+        {
+            "name": "oh yeah",
+            "filename": "ohyeah_ver1.wav",
+            "date": "august 2024"
+        },
+        {
+            "name": "organ beat",
+            "filename": "organbeat.wav",
+            "date": "november 2026"
+        },
+        {
+            "name": "something terrible",
+            "filename": "somethingterrible.wav",
+            "date": "november 2026"
+        },
+        {
+            "name": "spit",
+            "filename": "spit2.wav",
+            "date": "january 2026"
+        },
+        {
+            "name": "UvA Employee",
+            "filename": "uvaemployee.wav",
+            "date": "september 2026"
+        },
+        {
+            "name": "unnamed (wfc)",
+            "filename": "waitingforclaude.wav",
+            "date": "september 2026"
+        },
+        {
+            "name": "wait wait wait",
+            "filename": "waitwaitwait.wav",
+            "date": "september 2025"
+        },
+        {
+            "name": "warts",
+            "filename": "warts.wav",
+            "date": "april 2024"
+        },
+        {
+            "name": "unnamed (waid)",
+            "filename": "whatamidoing.wav",
+            "date": "october 2026"
+        },
+        {
+            "name": "yummy",
+            "filename": "yummy.wav",
+            "date": "october 2026"
+        },
+        {
+            "name": "Doing this for honour",
+            "filename": "doingthisforhonour.wav",
+            "date": "october 2024"
+        }
+    ],
+    "images": [
+        {
+            "name": "beers",
+            "filename": "beers.JPG",
+            "date": "june 2026"
+        },
+        {
+            "name": "Moving on to bigger things",
+            "filename": "biggerthings.JPG",
+            "date": "may 2026"
+        },
+        {
+            "name": "Fishin'",
+            "filename": "april.JPG",
+            "date": "march 2026"
+        },
+        {
+            "name": "I have a quest for you",
+            "filename": "moo.JPG",
+            "date": "april 2026"
+        },
+        {
+            "name": "SIT",
+            "filename": "SIT.JPG",
+            "date": "september 2026"
+        },
+        {
+            "name": "CS:GO Overpass",
+            "filename": "wien.JPG",
+            "date": "april 2026"
+        },
+        {
+            "name": "the thinker",
+            "filename": "thethinker.png",
+            "date": "november 2024"
+        },
+        {
+            "name": "what will look good?",
+            "filename": "whatlooksgood.png",
+            "date": "april 2026"
+        },
+        {
+            "name": "look out",
+            "filename": "lookout.png",
+            "date": "first half of 2024"
+        }
+    ],
+    "misc": [
+    {
+        "title": "nieuwmarkt - a neoliberal docu-horror",
+        "date": "october 2024",
+        "description": "A short video made for a university project, covering the destruction of Amsterdam's Nieuwmarkt neighborhood in the 1970s to make way for a metro line and exploring its links to the governance's growing neoliberal perspective and how it majorly affected the livelihood and culture of Nieuwmarkt's residents. Credit also to: Lola Cocor, Viola Pistis, Alexandra Roskam",
+        "media": { "type": "youtube", "id": "5P_cm6BcBQo" }
+    }
+    ]
+}

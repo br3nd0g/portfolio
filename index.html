@@ -3,22 +3,117 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title></title>
+        <title>Brendan Corcoran</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="styletemp.css">
+        <link rel="stylesheet" href="./styles.css">
+        <link rel="icon" href="images/icon.ico">
+        <!-- LENIS smoothscroll library -->
+        <script rel="preload" src="https://unpkg.com/lenis@1.3.1/dist/lenis.min.js"></script> 
+        <!-- THREE.JS library -->
+        <script rel="preload" type="importmap">
+            {
+                "imports": {
+                    "three": "https://cdn.jsdelivr.net/npm/three@v0.178.0/build/three.module.js",
+                    "three/addons/": "https://cdn.jsdelivr.net/npm/three@v0.178.0/examples/jsm/"
+                }
+            }
+        </script>
     </head>
     <body>
-        <main>
-            <h1>Brendan Corcoran</h1>
-            <div id="text">
-                <h3 id="bruh">Page under (re)construction, check again at a later date! </h3>
-                <p>psst...   (you can check the old page<a id="linkToOld" href="./old.html">here</a>)</p>
-            </div>
-        </main>
 
-        <img id="builderHat" src="./images/builderHat.png">
+        <div id="cursor"></div>
+
+        <div id="landingScreen">
+            <img src="./images/arrowDown.png" id="arrowDown" alt="Scroll Down Arrow">
+            <div id="landingName">
+                <h1 class="animatedName">B</h1><h1 class="animatedName">r</h1><h1 class="animatedName">e</h1><h1 class="animatedName">n</h1><h1 class="animatedName">d</h1><h1 class="animatedName">a</h1><h1 class="animatedName">n</h1><h1 class="animatedName" id="nameSpace">&nbsp;</h1><h1 class="animatedName">C</h1><h1 class="animatedName">o</h1><h1 class="animatedName">r</h1><h1 class="animatedName">c</h1><h1 class="animatedName">o</h1><h1 class="animatedName">r</h1><h1 class="animatedName">a</h1><h1 class="animatedName">n</h1>
+            </div>
+            <div id="landingGraphic">
+                <canvas id="netCanvas"></canvas>
+            </div>
+        </div>
+
+        <header>
+            <h1>Brendan<br>Corcoran</h1>
+            <div id="filler"></div>
+        </header>
+
+        <div id="whatIdo">
+            <div id="widGraphic">
+
+            </div>
+            <div id="widContainer">
+                <h1 id="iAmwid" class="slideUpOnView">I am&nbsp;</h1>
+                <h1 id="widText" class="slideUpOnView"></h1>
+            </div>
+        </div>
+
+        <div id="projects">
+            <div id="projectsHeader">
+                <h3>Projects</h3>
+            </div>
+
+            <div id="projectsOptionsAndDots">
+                <div id="projectsOptions">
+                    <div class="projectOption selectedProjectOption" id="websites">Websites</div>
+                    <div class="projectOption" id="data_science_and_scripts">Data Science & Scripts</div>
+                    <div class="projectOption" id="fun_things">Fun Things</div>
+                </div>
+                <div id="projectsDots">
+                    
+                </div>
+            </div>
+
+            <div id="projectsCarousel">
+                <img src="./images/arrowDown.png" id="arrowLeft">
+                <img src="./images/arrowDown.png" id="arrowRight">
+
+            </div>
+        </div>
+
+        <div id="aboutMe">
+            <div id="aboutMeHeader">
+                <h3>About Me</h3>
+            </div>
+            <div id="aboutMeContent">
+                <p class="slideUpOnView">
+                    Hi! I'm a 21 year old recently graduated developer from Scotland, living in Amsterdam. I love everything programming related and all parts of computer science, always enjoying learning more and making more.
+                </p>
+                <p class="slideUpOnView">
+                    If you wish to get in touch with a website you'd like me to make, a project idea you have or just to say hi, please feel free to contact me via the channels below :)
+                </p>
+            </div>
+            <div id="contactLinks" class="slideUpOnView">
+                <div class="contactRow">
+                    <p>My email:&nbsp;</p>
+                    <a href="mailto:brendan.j.corcoran@gmail.com" class="contactLink">brendan.j.corcoran@gmail.com</a>
+                </div>
+                <div class="contactRow">
+                    <p>My&nbsp;</p>
+                    <a target="_blank" href="https://www.linkedin.com/in/brendan-corcoran-a87b71237" class="contactLink">LinkedIn</a>
+                </div>
+                <div class="contactRow">
+                    <p>My&nbsp;</p>
+                    <a target="_blank" href="https://github.com/br3nd0g" class="contactLink">Github</a>
+                </div>
+                <p>Based in Amsterdam.</p>
+            </div>
+            <a id="creativeBlob" href="./creative.html">
+                <svg id="blobSvg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path id="blobPath" d=""/>
+                </svg>
+                <span id="blobText">creative<br>page</span>
+            </a>
+        </div>
         
-        <script src="./scripttemp.js" async defer></script>
+        <script type="module" src="./scrollBehaviour.js" async defer></script>
+        <script src="./netGraphic.js" async defer></script>
+        <script src="./animateOnEntry.js" async defer></script>
+        <script src="./cursor.js" async defer></script>
+        <script src="./script.js" async defer></script>
+        <script src="./projects.js" async defer></script>
+        <script src="./blob.js" async defer></script>
+        <script type="module" src="./pointSphere.js" async defer></script>
     </body>
 </html>

@@ -8,7 +8,7 @@ let canSwitchProjectType = true;
 
 const projectsCarousel = document.getElementById("projectsCarousel");
 
-let projectImagePath = "./imagesNew/projectImages/";
+let projectImagePath = "./images/projectImages/";
 
 function createElementFromHTML(htmlString) {
     const template = document.createElement('template');
@@ -49,26 +49,16 @@ function addInitialProject(isFirstProjectType){
     const referenceChild = projectsCarousel.children[0];
     projectsCarousel.insertBefore(newElement, referenceChild.nextSibling);
 
-    // add scroll effect to project image
-    newElement.addEventListener('load', setupProjectImageScrollEffect, true);
+    // position the image correctly as soon as it has loaded
+    watchProjectImages(newElement);
+    requestImageUpdate();
 
     if(isFirstProjectType){
         // add functionality to carousel arrows
         enableSwitchButtons();
     }
 
-    // add event listeners to project buttons
-    let items = document.querySelectorAll(".websiteLink, .githubLink");
-
-    items.forEach((item) => {
-        item.addEventListener("mouseover", () => {
-            cursor.classList.add("pressable");
-        });
-
-        item.addEventListener("mouseleave", () => {
-            cursor.classList.remove("pressable");
-        });
-    });
+    addPressableListeners();
 
     projectDotsSetup();
 }
@@ -85,7 +75,22 @@ function createProjectElement() {
     return newElement;
 }
 
-function switchProject(event){
+function preloadImage(src){
+    return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = img.onerror = () => resolve();
+        img.src = src;
+    });
+}
+
+function addPressableListeners(){
+    document.querySelectorAll(".websiteLink, .githubLink").forEach((item) => {
+        item.addEventListener("mouseover", () => cursor.classList.add("pressable"));
+        item.addEventListener("mouseleave", () => cursor.classList.remove("pressable"));
+    });
+}
+
+async function switchProject(event){
 
     canSwitchProjectType = false;
 
@@ -107,66 +112,51 @@ function switchProject(event){
 
     switchActiveDot();
 
-    let previousProjectElement = document.getElementsByClassName("project")[0];
+    const previousProjectElement = document.getElementsByClassName("project")[0];
+    const newElement = createProjectElement();
 
-    const newElementToAdd = createProjectElement()
-    const newElementCopy = newElementToAdd.cloneNode(true);
-
-    newElementToAdd.style.position = "absolute";
+    // make sure the new image is loaded BEFORE it slides in, so it never pops/jumps
+    await preloadImage(projectImagePath + currentProject.image);
 
     // positioning new element over previous element
     const prevRect = previousProjectElement.getBoundingClientRect();
     const carouselRect = projectsCarousel.getBoundingClientRect();
-    const top = prevRect.top - carouselRect.top;
-    const left = prevRect.left - carouselRect.left;
-    newElementToAdd.style.top = `${top}px`;
-    newElementToAdd.style.left = `${left}px`;
+    newElement.style.position = "absolute";
+    newElement.style.top = `${prevRect.top - carouselRect.top}px`;
+    newElement.style.left = `${prevRect.left - carouselRect.left}px`;
 
-    // appending new element to carousel
-    projectsCarousel.appendChild(newElementToAdd);
+    projectsCarousel.appendChild(newElement);
 
-    // add scroll effect to project image
-    setupProjectImageScrollEffect();
+    // set the image's scroll position synchronously, before the first paint
+    updateProjectImages();
+    watchProjectImages(newElement); // fallback in case the image wasn't ready yet
 
     if(direction === "left"){
-
         previousProjectElement.classList.add("slideOffRight");
-        newElementToAdd.classList.add("slideInFromLeft");
-
+        newElement.classList.add("slideInFromLeft");
     }else if(direction === "right"){
-
         previousProjectElement.classList.add("slideOffLeft");
-        newElementToAdd.classList.add("slideInFromRight");
-
+        newElement.classList.add("slideInFromRight");
     }
 
-    // remove previous project and re
-    previousProjectElement.addEventListener('animationend', () => {
+    previousProjectElement.addEventListener('animationend', (e) => {
+        if(e.target !== previousProjectElement) return;
+
         previousProjectElement.remove();
-        newElementToAdd.remove();
 
-        const referenceChild = projectsCarousel.children[0];
-        projectsCarousel.insertBefore(newElementCopy, referenceChild.nextSibling);
-   
-        // add scroll effect to project image
-        setupProjectImageScrollEffect();
+        // reuse the SAME element (no clone) so the image keeps its position
+        newElement.classList.remove("slideInFromLeft", "slideInFromRight");
+        newElement.style.position = "";
+        newElement.style.top = "";
+        newElement.style.left = "";
 
-        // add event listeners to project buttons
-        let items = document.querySelectorAll(".websiteLink, .githubLink");
+        // arrowLeft, project, arrowRight
+        projectsCarousel.insertBefore(newElement, document.getElementById("arrowRight"));
 
-        items.forEach((item) => {
-            item.addEventListener("mouseover", () => {
-                cursor.classList.add("pressable");
-            });
-
-            item.addEventListener("mouseleave", () => {
-                cursor.classList.remove("pressable");
-            });
-        });
-
+        updateProjectImages();
+        addPressableListeners();
         enableSwitchButtons();
         canSwitchProjectType = true;
-
     });
 }
 
@@ -221,8 +211,8 @@ function createCard(title, description, githubLink, liveLink, imageName, date) {
                     <p class="projectDate">${date}</p>
 
                     <div class="projectLinks">
-                        <a class="githubLink" target="_blank" href="${githubLink}"><img src="./imagesNew/gitIcon.png"></img></a>
-                        <a class="websiteLink" target="_blank" href="${liveLink}"><img src="./imagesNew/linkIcon.png"></img></a>
+                        <a class="githubLink" target="_blank" href="${githubLink}"><img src="./images/gitIcon.png"></img></a>
+                        <a class="websiteLink" target="_blank" href="${liveLink}"><img src="./images/linkIcon.png"></img></a>
                     </div>
 
                 </div>
@@ -244,7 +234,7 @@ function createCard(title, description, githubLink, liveLink, imageName, date) {
                     <p class="projectDate">${date}</p>
 
                     <div class="projectLinks">
-                        <a class="githubLink" target="_blank" href="${githubLink}"><img src="./imagesNew/gitIcon.png"></img></a>
+                        <a class="githubLink" target="_blank" href="${githubLink}"><img src="./images/gitIcon.png"></img></a>
                     </div>
 
                 </div>
@@ -261,46 +251,54 @@ function createCard(title, description, githubLink, liveLink, imageName, date) {
     return html;
 }
 
-function setupProjectImageScrollEffect() {
-    const projectImages = document.querySelectorAll('.projectImage');
+// ---- project image scroll effect ----
+// As the card moves up the screen, the image inside it slides from its top
+// to its bottom edge. Listeners are registered ONCE; elements are looked up fresh each frame.
 
-    function updateImagePositions() {
-        projectImages.forEach(container => {
-            const img = container.querySelector('img');
-            if (!img) return;
+function updateProjectImages() {
+    const windowHeight = window.innerHeight;
 
-            const containerRect = container.getBoundingClientRect();
-            const imgHeight = img.offsetHeight;
-            const containerHeight = container.offsetHeight;
-            const diff = imgHeight - containerHeight;
+    document.querySelectorAll('.projectImage').forEach(container => {
+        const img = container.querySelector('img');
+        if (!img || !img.offsetHeight) return; // not loaded yet
 
-            if (diff <= 0) {
-                img.style.top = '0px';
-                return;
-            }
+        const diff = img.offsetHeight - container.offsetHeight;
+        if (diff <= 0) {
+            img.style.transform = 'translate3d(0, 0, 0)';
+            return;
+        }
 
-            const windowHeight = window.innerHeight;
-            const containerCenter = containerRect.top + containerHeight / 2;
-            const screenCenter = windowHeight / 2;
+        const rect = container.getBoundingClientRect();
 
-            // Calculate scroll progress: 0 (top aligned) to 1 (bottom aligned)
-            const start = containerRect.top - windowHeight + containerHeight;
-            const end = containerRect.bottom;
-            let progress = (containerCenter - screenCenter + windowHeight / 2) / (windowHeight - containerHeight);
+        // 0 when the container enters the bottom of the screen, 1 when it leaves the top
+        let progress = (windowHeight - rect.top) / (windowHeight + rect.height);
+        progress = Math.max(0, Math.min(1, progress));
 
-            // Clamp progress between 0 and 1
-            progress = Math.max(0, Math.min(1, progress));
-
-            // Interpolate top position
-            const top = (-diff * progress);
-            img.style.top = `${top}px`;
-        });
-    }
-
-    window.addEventListener('scroll', updateImagePositions);
-    window.addEventListener('resize', updateImagePositions);
-    updateImagePositions();
+        img.style.transform = `translate3d(0, ${-diff * progress}px, 0)`;
+    });
 }
+
+let imageUpdateQueued = false;
+function requestImageUpdate() {
+    if (imageUpdateQueued) return;
+    imageUpdateQueued = true;
+    requestAnimationFrame(() => {
+        imageUpdateQueued = false;
+        updateProjectImages();
+    });
+}
+
+// if an image isn't loaded yet, update as soon as it is
+function watchProjectImages(root) {
+    root.querySelectorAll('.projectImage img').forEach(img => {
+        if (!img.complete) {
+            img.addEventListener('load', requestImageUpdate, { once: true });
+        }
+    });
+}
+
+window.addEventListener('scroll', requestImageUpdate, { passive: true });
+window.addEventListener('resize', requestImageUpdate);
 
 function enableSwitchButtons(){
 

@@ -1,0 +1,664 @@
+:root{
+    --accent: #C3D826;
+    --accent-dark: #8E9B16;   /* progress colour */
+    --page-bg: #7e977e;
+    --page-bg-dark: #5b705b;  /* volume panel background */
+}
+
+/* hide the real cursor everywhere (only on devices with a mouse) */
+@media (hover: hover) and (pointer: fine){
+    *, *::before, *::after{
+        cursor: none !important;
+    }
+}
+
+*{
+    padding: 0;
+    margin: 0;
+}
+
+body{
+    font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
+    background-color: #7e977e;
+    color: var(--accent);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* header */
+
+#creativeHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 30px;
+    padding: 24px 5%;
+}
+
+#returnLink{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 20px;
+}
+
+#returnLink svg{
+    width: 30px;
+    height: 30px;
+    transition: transform 0.2s ease;
+}
+
+#returnLink:hover svg{
+    transform: translateX(-6px);
+}
+
+#returnLink:hover span{
+    text-decoration: underline;
+}
+
+#creativeHeader > h1{
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+/* content */
+
+main{
+    flex: 1 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5% 60px;
+}
+
+main h2{
+    font-size: 40px;
+    font-weight: bold;
+}
+
+main p{
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+main p.smallNote{
+    font-size: 17px;
+}
+
+#description h2{
+    margin-bottom: 16px;
+}
+
+/* collapsible sections */
+
+.sectionToggle{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sectionToggle:focus-visible{
+    outline: 2px dashed var(--accent);
+    outline-offset: 8px;
+}
+
+.sectionArrow{
+    flex: none;
+    width: 0.6em;
+    height: 0.5em;
+    background: var(--accent);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);   /* triangle pointing down = open */
+    transition: transform 0.25s ease;
+}
+
+.collapsed .sectionArrow{
+    transform: rotate(-90deg);                   /* points right = closed */
+}
+
+.sectionBody{
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.3s ease, visibility 0s;
+}
+
+.sectionInner{
+    min-height: 0;
+    overflow: hidden;
+}
+
+.sectionInner > :first-child{
+    margin-top: 16px;
+}
+
+.collapsed .sectionBody{
+    grid-template-rows: 0fr;
+    visibility: hidden;                          /* keeps hidden content out of tab order */
+    transition: grid-template-rows 0.3s ease, visibility 0s 0.3s;
+}
+
+/* space between sections (collapses into the bigger kikiBox margin after "Hello") */
+main > section + section{
+    margin-top: 50px;
+}
+
+/* kiki (jagged) outline, drawn by creative.js */
+
+.kikiBox{
+    position: relative;
+    padding: 36px 44px;
+    margin: 50px 0 80px;
+}
+
+.kikiSvg{
+    position: absolute;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.kikiSvg polygon{
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linejoin: miter;
+    stroke-miterlimit: 12;
+}
+
+/* music */
+
+#music .sectionInner > p{
+    margin-bottom: 30px;
+}
+
+/* title takes the leftover space and wraps onto extra lines if it's long;
+   the player keeps its spot on the right instead of dropping to the next row */
+.musicItem{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 30px;
+    padding: 14px 0;
+}
+
+.musicTitle{
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+.musicItem .cplayer{
+    flex: 0 0 clamp(300px, 45%, 460px);
+}
+
+.musicMessage{
+    font-size: 18px;
+}
+
+/* custom audio player (built by creative.js) */
+.cplayer{
+    position: relative;
+    min-width: 0;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent);
+}
+
+.cplayer audio{
+    display: none;
+}
+
+.cpBtn{
+    flex: none;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--accent);
+    transition: transform 0.15s ease;
+}
+
+.cpBtn svg{
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.cpBtn:hover{
+    transform: scale(1.12);
+}
+
+.cpBtn:focus-visible,
+.cpSlider:focus-visible,
+.cpMenuItem:focus-visible{
+    outline: 2px dashed var(--accent);
+    outline-offset: 3px;
+}
+
+.cpTime{
+    flex: none;
+    min-width: 6.6em;
+    font-size: 16px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* sliders (seek bar + volume) */
+.cpSlider{
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+    flex: 1 1 0;
+    min-width: 40px;
+    height: 24px;
+    margin: 0 7px;                 /* room for the thumb at both ends */
+    display: flex;
+    align-items: center;
+    touch-action: pan-y;
+}
+
+.cpTrack{
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--accent);
+    overflow: hidden;
+}
+
+.cpFill{
+    width: 0;
+    height: 100%;
+    background: var(--accent-dark);
+}
+
+.cpThumb{
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--accent-dark);
+    box-sizing: border-box;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* volume + menu: little panels that slide over the bar, inside the row so nothing gets clipped */
+.cpVol,
+.cpMenu{
+    position: relative;
+    flex: none;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.cpPanel{
+    position: absolute;
+    right: 100%;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 10px;
+    background: var(--page-bg);
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.15s ease, visibility 0s 0.15s;
+    z-index: 1;
+}
+
+.cpVol:hover .cpPanel,
+.cpVol:has(:focus-visible) .cpPanel,
+.cpMenu.open .cpPanel{
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.15s ease, visibility 0s;
+}
+
+.cpVolPanel .cpSlider{
+    flex: none;
+    width: 110px;
+}
+
+/* volume panel gets its own darker background so it stands out from the page and the seek bar */
+.cpVolPanel{
+    background: var(--page-bg-dark);
+    border-radius: 6px;
+}
+
+/* volume slider is the inverse of the seek bar: dark track, light fill = volume level */
+.cpVolPanel .cpTrack{
+    background: var(--accent-dark);
+}
+
+.cpVolPanel .cpFill{
+    background: var(--accent);
+}
+
+.cpMenu .cpPanel{
+    z-index: 2;
+}
+
+.cpMenuItem{
+    background: none;
+    border: none;
+    padding: 4px 6px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.cpMenuItem:hover{
+    text-decoration: underline;
+}
+
+/* images */
+
+/* rows of images that stretch to fill the width, with a 2px gap (aspect ratios are set by creative.js) */
+#lookAt .sectionInner > p{
+    margin-bottom: 30px;
+}
+
+#imageGrid{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+#imageGrid::after{                  /* stops the last row from stretching its images way too big */
+    content: "";
+    flex-grow: 100000;
+}
+
+.galleryItem{
+    --ar: 1.5;                      /* width / height, replaced once the image has loaded */
+    position: relative;
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    background: #4c5c4c;
+    flex-grow: calc(var(--ar) * 100);
+    flex-shrink: 1;
+    flex-basis: calc(var(--ar) * 220px);   /* 220px = roughly how tall each row is */
+}
+
+.galleryItem::before{               /* holds the image's shape */
+    content: "";
+    display: block;
+    padding-bottom: calc(100% / var(--ar));
+}
+
+.galleryItem img{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.galleryCaption{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px;
+    text-align: center;
+    color: var(--accent);
+    background: rgba(24, 32, 24, 0.65);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.galleryItem:hover .galleryCaption,
+.galleryItem:focus-visible .galleryCaption{
+    opacity: 1;
+}
+
+.galleryItem:focus-visible{
+    outline: 2px dashed var(--accent);
+    outline-offset: -6px;
+}
+
+.galleryName{
+    font-size: 22px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.galleryDate{
+    font-size: 16px;
+}
+
+@media (max-width: 700px){
+    #creativeHeader > h1{
+        font-size: 20px;
+    }
+
+    #returnLink{
+        font-size: 16px;
+    }
+
+    main h2{
+        font-size: 32px;
+    }
+
+    main p{
+        font-size: 17px;
+    }
+
+    main p.smallNote{
+        font-size: 15px;
+    }
+
+    .kikiBox{
+        padding: 28px 28px;
+    }
+
+    .musicItem{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .musicTitle{
+        flex: none;
+        font-size: 18px;
+    }
+
+    .musicItem .cplayer{
+        flex: none;
+        width: 100%;
+    }
+}
+
+/* other things to ponder (built by creative.js) */
+
+#ponder .sectionInner > p{
+    margin-bottom: 30px;
+}
+
+.ponderItem{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);   /* text left, media right */
+    gap: 20px 40px;
+    align-items: start;
+    padding: 14px 0;
+}
+
+.ponderItem.noMedia{
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.ponderTitle{
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.ponderDate{
+    display: block;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.ponderTitle:has(+ .ponderDate){
+    margin-bottom: 2px;        /* date sits tight under the title */
+}
+
+.mediaFrame{
+    position: relative;
+    aspect-ratio: 16 / 9;
+}
+
+.mediaFrame iframe{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+@media (max-width: 700px){
+    .ponderItem{
+        grid-template-columns: minmax(0, 1fr);   /* media drops under the text */
+    }
+
+    .ponderTitle{
+        font-size: 22px;
+    }
+}
+
+/* footer: scrolling email marquee (built by creative.js) */
+
+#creativeFooter{
+    padding: 14px 0;
+    font-size: 20px;
+}
+
+#footerMarquee{
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marqueeTrack{
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll var(--marquee-duration, 30s) linear infinite;
+}
+
+.marqueeGroup{
+    display: flex;
+    flex: none;
+}
+
+.marqueeItem{
+    flex: none;
+    padding-right: 60px;      /* gap between copies */
+}
+
+/* two identical groups, so sliding by exactly half the track loops seamlessly */
+@keyframes marqueeScroll{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-50%); }
+}
+
+#footerMarquee:hover .marqueeTrack,
+#footerMarquee:focus-within .marqueeTrack{
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .marqueeTrack{
+        animation: none;
+    }
+}
+
+.footerEmail{
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.footerEmail:hover{
+    text-decoration: underline;
+}
+
+/* cursor */
+#cursor {
+    display: none; 
+    pointer-events: none; 
+    position: fixed; 
+    height: 20px;
+    width: 20px;
+    border-radius: 20px;
+    border: 1px solid #181818;
+    background-color: #144410;
+    transform: translate(-50%, -50%); 
+    transform-origin: top left;
+    z-index: 10;
+    transition: scale 0.1s;
+}
+.pressable {
+    scale: 1.3;
+    background-color: rgb(17, 56, 13) !important;
+    border-radius: 6px !important;
+    width: 12px !important;
+}
+
+.click {
+    scale: 0.8;
+}
+
+
+/* scrollbar */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+  
+::-webkit-scrollbar-track {
+    background: #4c5c4c;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #364636;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #263126;
+}

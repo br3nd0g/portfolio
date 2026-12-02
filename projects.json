@@ -1,11 +1,20 @@
 {
     "websites": [
         {
+            "title": "Mechanical Pollster",
+            "description": "A website developed for the 'AI Pop-up Lab' at the University of Amsterdam, which began as a thesis project and has become an ongoing research project for students to join. The website displays the results of a synthetic survey pipeline that is automatically ran, to produce opinion polling results for certain elections. It also allows users to chat with the synthetic respondents, to gain further insight in to formation of responses.",
+            "date": "2026",
+            "github": "https://github.com/AI-Pop-Up-Lab/cssci-capstone-app",
+            "liveLink": "https://mechanical-pollster.com/",
+            "image": "mechanicalpollster.png"
+        }
+        ,{
             "title": "Missing The Target",
             "description": "An informative website that details the climate targets not being met by various countries, to highlight and exemplify the climate crisis not being dealt with. Made as part of an assignment for the first year of my bachelor's degree.",
             "date": "2024",
             "github": "https://github.com/br3nd0g/Missing-The-Target",
-            "liveLink": "https://brendanuva.pythonanywhere.com/",
+            "liveLink": null,
+            "liveLinkStorage": "https://brendanuva.pythonanywhere.com/",
             "image": "missingTheTarget.png"
         },
         {
@@ -21,7 +30,8 @@
             "description": "An informational website designed to help healthcare executives to learn about cybersecurity, to help comply with (at the time) upcoming EU regulations. Made for Sigra, who was an external partner for a group project during my bachelor's degree. The text content on the website was created by other group members, while I was responsible for the design and implementation of the website.",
             "date": "2024",
             "github": "https://github.com/br3nd0g/Cyber-Angels-Cybersecurity",
-            "liveLink": "https://cyber4ngels.pythonanywhere.com/",
+            "liveLink": null,
+            "liveLinkStorage": "https://br3nd0g.github.io/Recording/",
             "image": "cyberAngels.png"
         }
     ],
@@ -37,7 +47,7 @@
         },
         {
             "title": "Shoombagala Discord Bot",
-            "description": "A discord bot made for fun, that allows the user to collect characters from the videogame 'My Singing Monsters' and add them to their collection which is tied to their Discord account. May be deprecated.",
+            "description": "A discord bot made for fun, that allows the user to collect characters from the videogame 'My Singing Monsters' and add them to their collection which is tied to their Discord account. Now deprecated.",
             "date": "2022",
             "github": "https://github.com/br3nd0g/shoombagala",
             "liveLink": null,
@@ -67,7 +77,8 @@
             "description": "A game made for my final year of my high school Computer Science class, where the player is given info on a metro's lines and must draw the metro without knowledge of how it looks. An algorithm then determines the likeliness to the actual metro and ranks them on a leaderboard.",
             "date": "2023",
             "github": "https://github.com/br3nd0g/Metro-Matcher",
-            "liveLink": "https://brendog.pythonanywhere.com/",
+            "liveLink": null,
+            "liveLinkStorage": "https://brendog.pythonanywhere.com/",
             "image": "metromatcher.png"
         },
         {
