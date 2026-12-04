@@ -90,11 +90,14 @@ function addPressableListeners(){
     });
 }
 
-async function switchProject(event){
+function switchProject(event){
+    slideToProject(event.target.id.replace('arrow', '').toLowerCase());
+}
+
+// direction is "left" or "right" (used by the arrow buttons and by swiping)
+async function slideToProject(direction){
 
     canSwitchProjectType = false;
-
-    const direction = event.target.id.replace('arrow', '').toLowerCase();
 
     disableSwitchButtons();
 
@@ -350,5 +353,41 @@ function switchActiveDot(){
         }
     });
 }
+
+// ---- swipe left/right on touch screens ----
+// swipe left = next project, swipe right = previous. Mostly-vertical swipes are
+// ignored so the page still scrolls normally.
+
+let swipeStartX = 0;
+let swipeStartY = 0;
+let swipeTracking = false;
+
+projectsCarousel.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) {
+        swipeTracking = false;
+        return;
+    }
+    swipeStartX = e.touches[0].clientX;
+    swipeStartY = e.touches[0].clientY;
+    swipeTracking = true;
+}, { passive: true });
+
+projectsCarousel.addEventListener('touchcancel', () => {
+    swipeTracking = false;
+}, { passive: true });
+
+projectsCarousel.addEventListener('touchend', (e) => {
+    if (!swipeTracking) return;
+    swipeTracking = false;
+
+    if (!canSwitchProjectType || !projectsJson) return; // mid-animation or not loaded yet
+
+    const dx = e.changedTouches[0].clientX - swipeStartX;
+    const dy = e.changedTouches[0].clientY - swipeStartY;
+
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+
+    slideToProject(dx < 0 ? 'right' : 'left');
+}, { passive: true });
 
 setupProjects();
